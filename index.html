@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panda Challenge 🐼💖</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;600&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- 1. Normal Game Screen -->
+<div class="game-box" id="game-container">
+    <div id="animal">🐼</div>
+    <h1>Cute Animal Challenge 🐾</h1>
+    <div id="dialogue">🐼 Ready hai? Dekhte hain kitni smart ho 😏</div>
+
+    <div id="question-area">
+        <h2 id="question">Game shuru karte hain 🎮</h2>
+        <div id="options">
+            <button onclick="answer(0)">Option 1</button>
+            <button onclick="answer(1)">Option 2</button>
+            <div class="divider"><span>ya phir</span></div>
+            <div id="custom-answer-area">
+                <input type="text" id="custom-input" placeholder="✍️ Apna answer khud likho...">
+                <button id="custom-submit-btn" onclick="submitCustomAnswer()">Submit Answer 🚀</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="progress">
+        <p>Question <span id="count">1</span></p>
+        <div class="bar"><div id="progress-bar"></div></div>
+    </div>
+
+    <div id="reward" style="display:none;">
+        🎉 <h1>Congratulations Cutie! 🏆</h1>
+        <p class="congrats-text">Tumne game complete kar liya 🐾💖</p>
+        <div class="reward-card">
+            <h2>🎁 Reward Time</h2>
+            <p>Aaj jo reward maangegi, agar mere bas mein hua to poori koshish karunga 😌✨</p>
+            <textarea id="wish" placeholder="🎁 Tell Me Your Reward..."></textarea>
+            <button class="wish-btn" onclick="submitWish()">Send Wish 💌</button>
+        </div>
+        <h3 id="message"></h3>
+    </div>
+</div>
+
+<!-- 2. Secret Admin Dashboard Screen (Ye normal user ko nahi dikhega) -->
+<div class="game-box" id="admin-container" style="display: none;">
+    <h1 style="color: #10ac84;">🕵️‍♂️ Secret Agent Live Tracker</h1>
+    <p style="font-size: 13px; color: #636e72; margin-bottom: 15px;">Uski her activity aur live answers niche dekho:</p>
+    
+    <button onclick="fetchLiveAnswers()" class="wish-btn" style="background-color: #10ac84; margin-bottom: 15px;">🔄 Refresh Live Status</button>
+    
+    <div id="admin-status" style="font-weight: bold; margin-bottom: 15px; font-size: 14px; color: #2d3436;">Data loading...</div>
+    
+    <div id="admin-answers-list" style="text-align: left; max-height: 350px; overflow-y: auto; background: #f9f9f9; padding: 15px; border-radius: 12px; font-size: 13px;">
+        Yahan answers show honge...
+    </div>
+</div>
+
+<script src="script.js?v=3.0"></script>
+</body>
+</html>
